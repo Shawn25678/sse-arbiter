@@ -169,6 +169,9 @@ static class ReleaseArt
                 {
                     if (!previews) return;
                     await Task.Delay(300);
+                    // A 3D card hides its flat one, so it must really be on the stage.
+                    if (await Eval("[...document.querySelectorAll('[data-solid]')].every(e=>e.querySelector('.uv-solid'))") != "true")
+                        throw new Exception($"The card is missing from {name}");
                     using var file=File.Create(Path.Combine(args[3],$"{args[2]}-{name}.png"));
                     await web.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,file);
                 }

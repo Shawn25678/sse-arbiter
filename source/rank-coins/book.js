@@ -256,6 +256,8 @@ window.SSEBook=(()=>{
     // the first print is ready, and the old one until the next is.
     async function refresh(){
       if(closed)return;
+      // A new finish redraws the whole stage, which takes this canvas off it.
+      if(shown && s.canvas.parentNode!==stage)stage.append(s.canvas);
       if(busy){again=true;ticket++;return;}
       busy=true;
       try{

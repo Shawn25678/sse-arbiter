@@ -54,7 +54,7 @@ foreach ($name in 'crystalline-egg','prismatic-hatch','refracted-free','lucent-i
     $path = "art/rank-elemental/$name.png"
     $external.Add($path,"$root/$path")
 }
-if ($external.Count -ne 97 -or $embedded.Count -ne 623) { throw 'Review changed resource inventory against the release inputs.' }
+if ($external.Count -ne 97 -or $embedded.Count -ne 638) { throw 'Review changed resource inventory against the release inputs.' }
 if ($Unpacked) {
     foreach ($file in Get-ChildItem -LiteralPath $payload -File -Recurse -Force) {
         $relative = [IO.Path]::GetRelativePath($payload,$file.FullName).Replace('\','/')
@@ -72,11 +72,11 @@ foreach ($path in $external.Keys) {
 $assembly = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Get-Item "$BuildDirectory/StillSaneExile.dll").FullName))
 # A release preserves the complete embedded backup as well as installed artwork.
 # Local -p:ExcludeArt=true test builds have only the essential subset.
-if ($assembly.GetManifestResourceNames().Length -ne 623 -or !$Unpacked) {
+if ($assembly.GetManifestResourceNames().Length -ne 638 -or !$Unpacked) {
     foreach ($path in $external.Keys) {
         $embedded['www.art.'+$path.Substring(4)]=$external[$path]
     }
-    if ($embedded.Count -ne 704) { throw 'Review the full artwork backup inventory.' }
+    if ($embedded.Count -ne 719) { throw 'Review the full artwork backup inventory.' }
 }
 if ($assembly.GetManifestResourceNames() -match 'raid-arbiter-model') { throw 'The private game model must never be in a release.' }
 if ($assembly.GetManifestResourceNames().Length -ne $embedded.Count) { throw 'Unexpected embedded resource count.' }
