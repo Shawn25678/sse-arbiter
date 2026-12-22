@@ -1,0 +1,2 @@
+<!-- Used only by ../build.sh. Puts the private model into this one local test build. -->
+<Project><ItemGroup><EmbeddedResource Include="$(MSBuildThisFileDirectory)raid-arbiter-model.js" LogicalName="www.rank-coins.raid-arbiter-model.js" /></ItemGroup></Project>

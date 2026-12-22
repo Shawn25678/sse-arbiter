@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ExileLedger</RootNamespace>
+    <AssemblyName>StillSaneExile</AssemblyName>
+    <Product>Still Sane, Exile?</Product>
+    <AssemblyTitle>Still Sane, Exile?</AssemblyTitle>
+    <Description>Still Sane, Exile?</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.124</Version>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\fonts\*" LogicalName="www.fonts.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\index.html" LogicalName="www.index.html" />
+    <EmbeddedResource Include="..\overlay.html" LogicalName="www.overlay.html" />
+    <EmbeddedResource Include="..\overlay.css" LogicalName="www.overlay.css" />
+    <EmbeddedResource Include="..\styles.css" LogicalName="www.styles.css" />
+    <EmbeddedResource Include="..\app.js" LogicalName="www.app.js" />
+    <EmbeddedResource Include="..\shared.js;..\card-link.js;..\cards.html;..\cards.js;..\card-ledger.js" LogicalName="www.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\unique-vault-logic.js" LogicalName="www.unique-vault-logic.js" />
+    <EmbeddedResource Include="..\unique-vault.js" LogicalName="www.unique-vault.js" />
+    <EmbeddedResource Include="..\unique-vault-data.js" LogicalName="www.unique-vault-data.js" />
+    <EmbeddedResource Include="..\unique-vault.css" LogicalName="www.unique-vault.css" />
+    <EmbeddedResource Include="..\rank-coins\*.js" Exclude="..\rank-coins\die.js" LogicalName="www.rank-coins.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\affix-ladders.js" LogicalName="www.affix-ladders.js" />
+    <EmbeddedResource Include="..\bosses.js" LogicalName="www.bosses.js" />
+    <EmbeddedResource Include="..\icons.js" LogicalName="www.icons.js" />
+    <EmbeddedResource Include="..\still-sane-sigil.png" LogicalName="www.still-sane-sigil.png" />
+    <EmbeddedResource Include="..\art\sse-tester-banner.webp;..\art\sse-tester-banner-static.webp" LogicalName="www.art.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- These vault resources are extracted on startup even with external art. -->
+  <ItemGroup Condition="'$(ExcludeArt)' == 'true'">
+    <EmbeddedResource Include="..\art\item-header-unique-*.png;..\art\unique-reveal.png;..\art\unique-pack-front.webp;..\art\unique-pack-back.jpg;..\art\unique-vault-*.webp" LogicalName="www.art.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(ExcludeArt)' != 'true'">
+    <!-- Keep the installed art list in installer.iss in sync. Normal and runic headers still use WebP. -->
+    <EmbeddedResource Include="..\art\*.png" Exclude="..\art\rank-*.png;..\art\item-header-frame.png;..\art\window-maximize.png;..\art\window-minimize.png" LogicalName="www.art.%(Filename).png" />
+    <EmbeddedResource Include="..\art\*.jpg" LogicalName="www.art.%(Filename).jpg" />
+    <EmbeddedResource Include="..\art\*.gif" LogicalName="www.art.%(Filename).gif" />
+    <EmbeddedResource Include="..\art\*.webp"
+                      Exclude="..\art\rank-*.webp;..\art\sse-tester-banner.webp;..\art\sse-tester-banner-static.webp;..\art\item-header-foil-*.webp;..\art\item-header-magic-*.webp;..\art\item-header-rare-*.webp;..\art\item-header-unique-*.webp;..\art\item-header-symbol-*.webp"
+                      LogicalName="www.art.%(Filename).webp" />
+    <EmbeddedResource Include="..\art\rank-elemental\crystalline-egg.png" LogicalName="www.art.rank-elemental/crystalline-egg.png" />
+    <EmbeddedResource Include="..\art\rank-elemental\prismatic-hatch.png" LogicalName="www.art.rank-elemental/prismatic-hatch.png" />
+    <EmbeddedResource Include="..\art\rank-elemental\refracted-free.png" LogicalName="www.art.rank-elemental/refracted-free.png" />
+    <EmbeddedResource Include="..\art\rank-elemental\lucent-ice.png" LogicalName="www.art.rank-elemental/lucent-ice.png" />
+    <EmbeddedResource Include="..\art\rank-elemental\spirecrystal.png" LogicalName="www.art.rank-elemental/spirecrystal.png" />
+    <EmbeddedResource Include="..\art\rank-elemental\anim\prism-debris.png" LogicalName="www.art.rank-elemental/anim/prism-debris.png" />
+    <EmbeddedResource Include="..\art\rank-elemental\anim\refract-debris.png" LogicalName="www.art.rank-elemental/anim/refract-debris.png" />
+  </ItemGroup>
+  <!-- WebView2 automatically references both desktop hosts. SSE uses WinForms. -->
+  <Target Name="OmitUnusedWebViewWpf" BeforeTargets="ResolveAssemblyReferences" Condition="'$(UseWPF)' != 'true'">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

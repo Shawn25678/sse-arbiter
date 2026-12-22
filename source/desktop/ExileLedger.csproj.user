@@ -1,0 +1,6 @@
+<Project>
+  <!-- Private local publishes use the same tester invitation as the release. -->
+  <ItemGroup Condition="'$(BetaInviteHash)' == ''">
+    <AssemblyMetadata Include="BetaInviteHash" Value="39397DCAD62C951B6ADB42844EE543FC9A4CC5C4B3F38E2D3EC97A90123FBAB9" />
+  </ItemGroup>
+</Project>
