@@ -1,0 +1,4 @@
+app/
+source/desktop/bin/
+source/desktop/obj/*
+!source/desktop/obj/card-media/
